@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 260">
+<defs>
+<g id="house" stroke="#123f42" stroke-width="3" stroke-linejoin="round">
+<path fill="#9dd8bf" d="M0 0h138v81H0z"/><path fill="#eff6dc" d="M0 0l40-53L80 0v81H0z"/>
+<path fill="#459389" d="M40-53h67l40 53H80z"/><path fill="#123f42" d="M30 81V37h20v44M35 0h10v16H35zM9 39h10v18H9zM60 39h10v18H60zM92 24h12v23H92zM117 24h12v23h-12z"/></g>
+<g id="tree"><path fill="#63b399" d="M0 0Q-39 1 0-101Q39 1 0 0"/><path stroke="#123f42" stroke-width="3" d="M0 24v-78"/></g>
+</defs>
+<circle cx="298" cy="112" r="92" fill="#ffcb79"/>
+<path fill="#33746d" d="M0 200Q106 81 212 151T490 119V260H0"/>
+<path fill="#d1eacf" d="M130 210V109H226V78H235V43H245V5L249 43H258V78H267V109H369V210"/>
+<path fill="#113e41" d="M218 80L246 57L275 80M226 43L246 14L266 43M118 110L212 84L212 110M278 110V84L385 110"/>
+<path stroke="#34746e" stroke-width="26" stroke-dasharray="9 12" d="M144 137H360"/>
+<use href="#tree" x="120" y="185"/><use href="#house" x="57" y="175"/><use href="#house" x="306" y="169"/><use href="#tree" x="432" y="214"/>
+<use href="#house" transform="translate(171 160) scale(1.22)"/><use href="#tree" x="151" y="231"/><use href="#tree" x="38" y="224"/>
+<path fill="#75b99f" d="M0 230Q96 259 230 241T490 235V260H0"/>
+</svg>
