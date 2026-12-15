@@ -39,11 +39,11 @@ function control(id,label,val,options){
 const value=id=>$(id).value, number=id=>value(id)===''?NaN:+value(id)
 const empty='No matching sales. Try a broader selection.'
 function bars(rows,axis,fmt=num,kind='',count=false){
- const max=Math.max(1,...rows.map(r=>Math.abs(r.v))), diverge=rows.some(r=>r.v<0)
+ const max=Math.max(.001,...rows.map(r=>Math.abs(r.v))), diverge=rows.some(r=>r.v<0)
  return `<div class="axis">${axis}</div><div class="${kind}">${rows.map(({name,v,n,hit,detail})=>{
  const width=100*Math.abs(v)/max/(diverge?2:1)
  return `<div class="bar-row ${hit?'hit':''} ${v<0?'negative':''}"><span class="bar-label">${name}</span>
- <span class="bar-track ${diverge?'split':''}"><span class="bar" style="width:${width}%;margin-left:${diverge?50-(v<0?width:0):0}%"></span></span>
+ <span class="bar-track ${v==null?'missing':''} ${diverge?'split':''}"><span class="bar" style="width:${width}%;margin-left:${diverge?50-(v<0?width:0):0}%"></span></span>
  <span class="bar-value">${v==null?'—':fmt(v)}${count?`<small>${num(n)} sales</small>`:''}${detail||''}</span></div>`
  }).join('')}</div>`
 }
@@ -79,7 +79,7 @@ async function start(){
  put('questions',titles.map((t,j)=>`<section id="q${j+1}"><div class="story"><div class="eyebrow">Q${j+1} · ${j<6?'Full study':'Interactive'}</div><h2>${t}</h2><div class="controls">${controls[j+1]||''}</div><p id="a${j+1}" aria-live="polite"></p></div><div><h3>${charts[j]}</h3><div id="c${j+1}"></div></div></section>`).join(''))
  const q1=cityRows(valid,a=>({v:med(a),avg:sum(a,'p')/a.length}))
  const [top,winner]=extremes(q1)
- answer(1,`${winner} leads at <b>${usd(top)}</b>. This ranking includes sales from $10,000 to $5 million.`,bars(q1,'City · Median price (USD)',usd))
+ answer(1,`${winner} leads at <b>${usd(top)}</b>. This ranking includes sales from $10,000 to $5 million.`,bars(q1,'City · Median price (USD)',usd)+`<details><summary>View the city table</summary><table><thead><tr><th>City</th><th>Median</th><th>Sales</th></tr></thead><tbody>${q1.map(r=>`<tr><td>${r.name}</td><td>${usd(r.v)}</td><td>${num(r.n)}</td></tr>`).join('')}</tbody></table></details>`)
  const raw=cityRows(all,a=>{const avg=sum(a,'p')/a.length,m=med(a);return {v:100*(avg/m-1),avg,m,max:Math.max(...a.map(r=>r.p))}})
  const [gap,lead]=extremes(raw), best=raw[0]
  answer(2,`Across all prices, ${lead} has the largest gap at <b>${pct(gap)}</b>. The mean is ${usd(best.avg)} and the median is ${usd(best.m)}. An extreme sale of ${usd(best.max)} pulls up the mean while barely moving the middle observation.`,
@@ -116,7 +116,7 @@ async function start(){
  answer(9,a.length?`${value('town')} recorded ${num(a.length)} sales in ${value('year')} across all prices. Peak · <b>${when}</b> (${peak} sales per peak month).`:empty,`<div class="axis">Month · Sales (all prices)</div><div class="columns">${monthly.map(r=>`<div class="${r.hit&&peak?'hit':''}">${r.v}<i style="height:${150*r.v/(peak||1)}px"></i>${r.name.slice(0,3)}</div>`).join('')}</div>`)
  }
  if(i===10){
- const a=valid.filter(r=>r.u===value('campus')&&r.p<=number('budget')&&r.b>=number('minimum'))
+ const a=valid.filter(r=>Number.isInteger(number('minimum'))&&number('minimum')>=0&&r.u===value('campus')&&r.p<=number('budget')&&r.b>=number('minimum'))
  const v=med(a,'d')
  const bins=Array.from({length:Math.floor(Math.max(0,...a.map(r=>r.d)))+1},(_,j)=>({name:j+' to <'+(j+1)+' mi',v:a.filter(r=>Math.floor(r.d)===j).length,hit:j===Math.floor(v)}))
  answer(10,a.length?`${alias(value('campus'))} · <b>${num(a.length)} sales</b> with a median distance of <b>${num(v)} miles</b>.`:'0 sales. '+empty,a.length?bars(bins,`Distance band · Sales · Median ${num(v)} mi across ${num(a.length)} sales`):'Median unavailable')
@@ -126,14 +126,15 @@ async function start(){
  put('compare',['left','right'].map((id,j)=>`<div>${control(id,'Campus '+(j?'B':'A'),j?'Purdue University':illinois,campuses)}<p id="${id}Stats"></p></div>`).join(''))
  const places=group(all,'u')
  put('map',campuses.map((u,i)=>`<button aria-label="${u}" data-i="${i}" style="left:${(med(places[u],'lon')+126)*1500/950}%;top:${(51-med(places[u],'lat'))*1900/520}%">${i+1}</button>`).join(''))
- $('map').onclick=e=>{const u=campuses[e.target.dataset.i];if(u){$('area').value=value('area')===u?'Any':u;refresh()}}
+ $('map').insertAdjacentHTML('afterend','<div id="mapKey">'+campuses.map((u,i)=>`<button data-i="${i}"><b>${i+1}</b> ${alias(u)}</button>`).join('')+'</div>')
+ $('mapKey').onclick=$('map').onclick=e=>{const u=campuses[e.target.closest("button")?.dataset.i];if(u){$('area').value=value('area')===u?'Any':u;refresh()}}
  let key='v',dir=-1
  const cols={name:'City',v:'Median',n:'Sales'}
  function explore(){
  const test=(id,x)=>value(id)==='Any'||value(id)===String(x)
  const base=valid.filter(r=>test('yr',r.y)&&test('beds',r.b)&&test('base',r.basement)&&r.p>=number('minp')&&r.p<=number('maxp')&&r.d>=number('near')&&r.d<=number('far'))
  const a=base.filter(r=>test('area',r.u))
- document.querySelectorAll('#map button').forEach((b,i)=>b.setAttribute('aria-pressed',campuses[i]===value('area')))
+ document.querySelectorAll('#map button,#mapKey button').forEach(b=>b.setAttribute('aria-pressed',campuses[b.dataset.i]===value('area')))
  put('metrics',a.length?metric('Sales',num(a.length))+metric('Median price',usd(med(a)))+metric('Median miles',num(med(a,'d'))):empty)
  const rows=cityRows(a,g=>({v:med(g)})).filter(r=>r.n)
  extremes(rows)

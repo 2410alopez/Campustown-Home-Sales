@@ -96,3 +96,39 @@ p{line-height:1.65}
 header{background-size:36%}header .summary{max-width:62%;display:grid;grid-template-columns:1fr 1fr}
 nav:before{display:none}nav{justify-content:space-between}
 }
+
+/* Round 2 • comparison and map */
+.axis,label,summary{font-size:13px;color:var(--muted);font-weight:600}
+.axis{margin-bottom:16px}
+.bar-row{grid-template-columns:minmax(130px,1fr) 1.7fr minmax(86px,auto);font-size:15px;padding:5px 0;margin:0;line-height:1.35}
+.bar-row:hover,tbody tr:hover{background:var(--surface)}
+.hit .bar-label,.hit .bar-value{font-weight:800}
+.negative{color:#984219}
+.dark .negative{color:#ffc98f}
+.bar-value small{font-size:12px;font-weight:500;color:var(--muted)}
+.missing .bar{display:none}
+.columns{border-bottom:1px solid var(--line);padding-top:10px;font-variant-numeric:tabular-nums}
+.columns i{border-radius:5px 5px 0 0}
+summary{cursor:pointer;padding-top:16px;color:var(--accent)}
+#map{background-color:var(--surface);border-radius:16px}
+#map button{box-shadow:0 1px 4px #1236;font-weight:800;border:1px solid var(--accent)}
+#mapKey{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0 28px}
+#mapKey button{font-size:13px}
+#mapKey b{margin-right:4px}
+#explore h3{margin:32px 0 12px}
+#compare>div,#metrics{padding:18px;background:var(--surface);border-radius:12px}
+#compare b{font-size:24px;color:var(--accent)}
+#distribution{margin-top:22px}
+#metrics{justify-content:space-around}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+label{display:block}
+input,select,button{color:var(--ink);font-weight:550;min-height:40px}
+input,select{margin-top:6px;font-size:15px}
+#map button{min-height:0}
+#share,[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+button:hover,select:hover,input:hover,#jump a:hover,nav a:hover,summary:hover{border-color:var(--accent);color:var(--accent);background:var(--track)}
+:focus-visible{outline:3px solid #e38b40;outline-offset:3px}
+th button{display:inline-flex;align-items:center;gap:5px;border:none;padding:0;color:inherit;font-size:14px}
+th[aria-sort]:not([aria-sort=none]) button{color:var(--accent)}
+th:not(:first-child),td:not(:first-child){text-align:right}
+@media(max-width:900px){#filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
