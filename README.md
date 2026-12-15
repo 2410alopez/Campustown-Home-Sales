@@ -1,58 +1,20 @@
-# What homes sell for in college towns
+# Home sale prices in college towns
 
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
+[Open the interactive report](https://2410alopez.github.io/Campustown-Home-Sales/)
 
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
+How much do buyers pay near a university, and how much does a typical price hide? Compare 18 cities around 11 campuses using 35,442 completed sales.
 
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
+- **Q1–Q6** compare city prices and rankings, annual changes, time to contract and property tax burden.
+- **Q7–Q10** let you change bedroom count, price limits, city, year and campus. Try a single price by entering the same amount in both boxes.
+- **Explore** lets you select a campus on the map, narrow the search by distance or basement reporting, sort the results and compare two areas. Copy the view link to return to those settings.
+- **Insights and methods** explain the Athens outlier, the analysis process and which records count.
 
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
+## How it works
 
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
+I built this with OpenAI Codex, extending my original median-price chart and table. Plain JavaScript reads the [CSV](data/college_town_home_sales.csv) in the browser. GitHub Actions publishes the static HTML, CSS, SVG and JavaScript to GitHub Pages. The calculations were checked independently using the SQLite copy.
 
-## What this site is for
+The study includes 35,371 sales priced from $10,000 through $5 million. Q2, the first Q3 ranking and Q9 retain all prices. The explorer is independent of the questions.
 
-_This website helps students, homebuyers, and anyone interested in college-town housing compare median home sale prices across the cities in the dataset. A horizontal bar chart and table show how prices differ by location.
+## Sources
 
-## Live site
-
-https://2410alopez.github.io/Campustown-Home-Sales/
-
-## Data notes
-
-_
-Sales below $10,000 are excluded to reduce the influence of unusually low-price transactions.
-
-The median sale price is the middle sale price after qualifying sales in each city and state are sorted. If there are an even number of sales, it is the average of the two middle prices.
-
-Prices are rounded to the nearest whole dollar for display after calculating the medians. Cities are ranked from highest to lowest median sale price.
-
-The sales count shows the number of qualifying transactions included in each location. These figures describe the sales in this dataset, rather than every home in each city.
-
-The original dataset files were not modified._
-
-## Tools we used
-
-_- ChatGPT Codex: building and revising the website.
-- GitHub: storing the project and tracking changes.
-- GitHub Pages: publishing the website.
-_
-
-## Citation
-
-College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
-
+[College-town home sales, version 1.0 (2026)](docs/data_description_sheet.md), University of Illinois-Deloitte Foundation Center for Business Emerging Technologies, collected March 2026. The map uses simplified [US Atlas](https://github.com/topojson/us-atlas) state boundaries and median coordinates from the sales. Typography uses DM Sans from Google Fonts.

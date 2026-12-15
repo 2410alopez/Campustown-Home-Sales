@@ -1,28 +1,129 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home sale prices in college towns</title>
-  <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="style.css">
-<script defer src="report.js"></script></head>
-<body><main>
-<nav><a href="#q1">Analysis</a><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#methods">Methods</a><button id="theme">Dark mode</button></nav>
-<header><div class="eyebrow">Campus housing • Market report</div><h1>Home sale prices in college towns</h1>
-<p class="intro">Compare what buyers paid, how quickly homes went under contract and how close they were to campus.</p>
-<div id="stats" class="summary" role="status">Reading the sales records…</div></header>
-<div id="jump"></div><div id="questions"></div>
-<section id="explore"><h2>Explore sales</h2><p>These filters affect only this section. Select a campus on the map or choose it below.</p>
-<div id="map"></div><div id="filters" class="controls"></div><div id="actions"><button id="reset">Reset filters</button> <button id="share">Copy view link</button></div>
-<div id="metrics" class="summary" aria-live="polite"></div><div id="distribution"></div>
-<h3>Compare two campus areas</h3><p>Both use the filters above except the campus selection.</p><div id="compare"></div>
-<h3>City results</h3><table><thead id="sort"></thead><tbody id="results"></tbody></table></section>
-<section id="insights"><h2>Insights</h2><article id="quality"></article><article id="agent"><h3>P2 · Working with a coding agent</h3><p>I prefer working with a coding agent for this project. In a notebook, I could group sales by city and state in pandas, calculate the median and sort the results in a few lines. The extra work comes when someone else wants to try a different bedroom count or budget. With the agent, I could describe what a buyer should be able to change and have the chart and the answer respond together without asking the reader to run a cell.</p><p>Part 1 taught me to check the page itself. The dollar amounts appeared next to each city, but the bars were empty. I used a screenshot to point out the problem. The agent had given an inline element a width that the browser ignored. Changing the fill to a block made the differences visible. Checking a pandas table alone would never have exposed that mistake.</p><p>I still like SQL for checking exactly which records count. For example, a quick count of rows with both dates helps distinguish a missing contract date from a real zero-day sale. I would use a notebook for that check and the agent to build the experience around it.</p></article></section>
-<section id="methods"><h2>Data and methods</h2>
-<p>Each listing ID counts once, even at a shared address. City includes state. Campus area follows the university field. Distance is straight-line miles to its landmark. Map markers represent median sale coordinates by campus area.</p>
-<p>Prices include $10,000 through $5,000,000. Q2, the first ranking in Q3 and Q9 use all prices. Month and year refer to the closing date. Missing dates are excluded only when needed. Days on market run from listing to contract, including same-day agreements at zero. Missing basement reports remain unknown.</p>
-<p>We calculate medians before rounding and keep all ties. Q2 divides the difference between mean and median by the median. Q6 divides total tax by total price for sales with positive tax strictly below 10% of price. No matches means no median. The first and last years may cover only part of a year.</p>
-<p><a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a> • University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Collected March 2026 from public listings. <a href="data/college_town_home_sales.csv">Download CSV</a> · Map boundaries from <a href="https://github.com/topojson/us-atlas">US Atlas</a>.</p></section>
-</main></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home sale prices in college towns</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="report.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="#q1">Analysis</a><a href="#explore">Explore</a
+        ><a href="#insights">Insights</a><a href="#methods">Methods</a
+        ><button id="theme">Dark mode</button>
+      </nav>
+      <header>
+        <div class="eyebrow">Campus housing • Market report</div>
+        <h1>Home sale prices in college towns</h1>
+        <p class="intro">
+          Compare what buyers paid, how quickly homes went under contract and
+          how close they were to campus.
+        </p>
+        <div id="stats" class="summary" role="status">
+          Reading the sales records…
+        </div>
+      </header>
+      <div id="jump"></div>
+      <p class="section-note">
+        Q1–Q6 cover the full study. Q7–Q10 each have their own controls.
+        <a href="#explore">Explore filtered sales</a>
+      </p>
+      <div id="questions"></div>
+      <section id="explore">
+        <h2>Explore sales</h2>
+        <p>
+          These filters affect only this section. Select a campus on the map or
+          choose it below.
+        </p>
+        <h3 id="mapLabel">All campus areas</h3>
+        <div id="map"></div>
+        <div id="filters" class="controls"></div>
+        <div id="actions">
+          <button id="reset">Reset filters</button>
+          <button id="share">Copy view link</button>
+        </div>
+        <div id="metrics" class="summary" aria-live="polite"></div>
+        <div id="distribution"></div>
+        <h3>Compare two campus areas</h3>
+        <p>Both use the filters above except the campus selection.</p>
+        <div id="compare"></div>
+        <h3>City results</h3>
+        <table>
+          <thead id="sort"></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </section>
+      <section id="insights">
+        <h2>Insights</h2>
+        <article id="quality"></article>
+        <article id="agent">
+          <h3>P2 · Working with a coding agent</h3>
+          <p>
+            I prefer working with a coding agent for this project. In a
+            notebook, I could group sales by city and state in pandas, calculate
+            the median and sort the results in a few lines. The extra work comes
+            when someone else wants to try a different bedroom count or budget.
+            With the agent, I could describe what a buyer should be able to
+            change and have the chart and the answer respond together without
+            asking the reader to run a cell.
+          </p>
+          <p>
+            Part 1 taught me to check the page itself. The dollar amounts
+            appeared next to each city, but the bars were empty. I used a
+            screenshot to point out the problem. The agent had given an inline
+            element a width that the browser ignored. Changing the fill to a
+            block made the differences visible. Checking a pandas table alone
+            would never have exposed that mistake.
+          </p>
+          <p>
+            I still like SQL for checking exactly which records count. For
+            example, a quick count of rows with both dates helps distinguish a
+            missing contract date from a real zero-day sale. I would use a
+            notebook for that check and the agent to build the experience around
+            it.
+          </p>
+        </article>
+      </section>
+      <section id="methods">
+        <h2>Data and methods</h2>
+        <p>
+          Each listing ID counts once, even at a shared address. City includes
+          state. Campus area follows the university field. Distance is
+          straight-line miles to its landmark. Map markers represent median sale
+          coordinates by campus area.
+        </p>
+        <p>
+          Prices include $10,000 through $5,000,000. Q2, the first ranking in Q3
+          and Q9 use all prices. Month and year refer to the closing date.
+          Missing dates are excluded only when needed. Days on market run from
+          listing to contract, including same-day agreements at zero. Missing
+          basement reports remain unknown.
+        </p>
+        <p>
+          We calculate medians before rounding and keep all ties. Q2 divides the
+          difference between mean and median by the median. Q6 divides total tax
+          by total price for sales with positive tax strictly below 10% of
+          price. No matches means no median. The first and last years may cover
+          only part of a year.
+        </p>
+        <p>
+          <a href="docs/data_description_sheet.md"
+            >College-town home sales dataset, version 1.0 (2026)</a
+          >
+          • University of Illinois-Deloitte Foundation Center for Business
+          Emerging Technologies. Collected March 2026 from public listings.
+          <a href="data/college_town_home_sales.csv">Download CSV</a> · Map
+          boundaries from
+          <a href="https://github.com/topojson/us-atlas">US Atlas</a>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
